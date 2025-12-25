@@ -1,0 +1,24 @@
+CREATE TABLE stores (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL
+);
+CREATE TABLE aisles (
+    id SERIAL PRIMARY KEY,
+    store_id INTEGER NOT NULL REFERENCES stores(id) ON DELETE CASCADE,
+    aisle_number INTEGER NOT NULL
+);
+CREATE TABLE bays (
+    id SERIAL PRIMARY KEY,
+    aisle_id INTEGER NOT NULL REFERENCES aisles(id) ON DELETE CASCADE,
+    bay_number INTEGER NOT NULL
+);
+CREATE TABLE sections (
+    id SERIAL PRIMARY KEY,
+    bay_id INTEGER NOT NULL REFERENCES bays(id) ON DELETE CASCADE,
+    section_number INTEGER NOT NULL
+);
+CREATE TABLE products (
+    id SERIAL PRIMARY KEY,
+    section_id INTEGER NOT NULL REFERENCES sections(id) ON DELETE CASCADE,
+    name VARCHAR(255) NOT NULL
+);
